@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KIMIL T&amp;M ticket</title>
+<meta name="claude:search" content="A phone form for filling out time and material tickets in the field and turning them into a PDF of the company's job invoice. Crews enter the job, work description, labor and equipment hours, material quantities and photos, then get the customer's signature on screen. Navy and white like a carbon-copy work order. Also called a T&amp;M ticket, extra work ticket or field work order.">
+<meta name="theme-color" content="#1f2a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="T&amp;M Ticket">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f7,#11131c);--card:light-dark(#fff,#1b1e2b);--ink:light-dark(#121528,#eef0f7);--mute:light-dark(#5a607a,#a2a7bd);--line:light-dark(#d3d6e6,#30344a);--navy:light-dark(#1f2a6e,#8f9cf0);--band:#1f2a6e;--acc:#ff4f00;--tint:light-dark(#dfe1f3,#262b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:0 calc(14px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
+header div{max-width:692px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:#c9cdf0;font-size:14px}
+header button{height:44px;padding:0 14px;border-radius:10px;border:1px solid #6b74b8;background:transparent;color:#fff;font:500 15px Geist,sans-serif;cursor:pointer}
+</style>
+<header><div><div style="display:block"><h1>T&amp;M ticket</h1><p>KIMIL Construction · job invoice</p></div><button id="new">New ticket</button></div></header>
+<main>
+
+<style>
+fieldset{border:0;margin:14px 0 0;padding:14px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+legend{float:left;width:100%;padding:0 0 10px;font-weight:600;font-size:17px;color:var(--navy)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;clear:both}
+.g .f{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:16px Geist,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:46px;width:100%}
+textarea{height:auto;min-height:130px;padding:10px 12px;line-height:1.45;resize:vertical}
+.types{display:flex;gap:8px;flex-wrap:wrap;clear:both}
+.types label{flex:1 1 90px;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
+.types input{width:20px;height:20px;accent-color:var(--band)}
+.types label:has(input:checked){background:var(--tint);border-color:var(--navy)}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;clear:both}
+</style>
+<fieldset>
+  <legend>Job</legend>
+  <div class="types" style="margin-bottom:12px">
+    <label><input type="checkbox" id="tDay" data-k="tDay"> Day work</label>
+    <label><input type="checkbox" id="tContract" data-k="tContract"> Contract</label>
+    <label><input type="checkbox" id="tExtra" data-k="tExtra"> Extra</label>
+  </div>
+  <div class="g">
+    <label class="f">Job name / number<input id="jobName" data-k="jobName" autocomplete="off"></label>
+    <label class="f">Job location<input id="jobLoc" data-k="jobLoc" autocomplete="off"></label>
+    <label>Date of order<input type="date" id="date" data-k="date"></label>
+    <label>Starting date<input type="date" id="startDate" data-k="startDate"></label>
+    <label>Customer's order no. (CO / directive)<input id="custOrder" data-k="custOrder" autocomplete="off"></label>
+    <label>Order taken by<input id="takenBy" data-k="takenBy" autocomplete="name"></label>
+    <label>Job phone<input type="tel" id="jobPhone" data-k="jobPhone"></label>
+    <label>Phone<input type="tel" id="phone" data-k="phone"></label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Bill to</legend>
+  <div class="g">
+    <label class="f">To<input id="to1" data-k="to1" placeholder="GC / customer" autocomplete="organization"></label>
+    <label class="f">Address<input id="to2" data-k="to2" autocomplete="off"></label>
+    <label class="f">City, state, ZIP<input id="to3" data-k="to3" autocomplete="off"></label>
+    <label class="f">Terms<input id="terms" data-k="terms" autocomplete="off"></label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Description of work</legend>
+  <textarea id="desc" data-k="desc" aria-label="Description of work" placeholder="What was done, where, and why it's extra. Who directed it."></textarea>
+</fieldset>
+
+<style>
+.rows{display:grid;gap:8px;clear:both}
+.row{display:grid;gap:8px;align-items:end}
+.lab .row{grid-template-columns:minmax(0,1fr) 76px auto 44px}
+.mat .row{grid-template-columns:76px minmax(0,1fr) 44px}
+.row input{padding:0 10px}
+.row .n{font-family:"Geist Mono",monospace;text-align:center}
+@media(max-width:540px){.lab .row{grid-template-columns:minmax(0,1fr) auto 44px}.lab .row>input:first-child{grid-column:1/-1}.lab .row.hd{display:none}.lab .row{padding-bottom:8px;border-bottom:1px solid var(--line)}}
+.ot{flex-direction:row;align-items:center;gap:6px;height:46px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.ot input{width:18px;height:18px;accent-color:var(--band)}
+.ot:has(input:checked){background:var(--tint);border-color:var(--navy)}
+.x{height:46px;width:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);font-size:22px;cursor:pointer}
+.add{margin-top:10px;height:46px;width:100%;border-radius:10px;border:1.5px dashed var(--navy);background:none;color:var(--navy);font:600 15px Geist,sans-serif;cursor:pointer}
+.sum{display:flex;justify-content:space-between;margin-top:10px;font-size:15px;color:var(--mute)}
+.sum b{font:500 16px "Geist Mono",monospace;color:var(--ink)}
+.hd{font-size:13px;color:var(--mute)}
+</style>
+<fieldset class="lab">
+  <legend>Labor + equipment</legend>
+  <div class="rows" id="labor"></div>
+  <button class="add" id="addLab">+ Add labor or equipment</button>
+  <div class="sum"><span>Total hours</span><b id="labSum">0</b></div>
+  <p class="hint">One line per person or machine, e.g. "J. Smith – journeyman" or "Core drill". Rates are added by the office.</p>
+</fieldset>
+
+<fieldset class="mat">
+  <legend>Material</legend>
+  <div class="rows" id="mat"></div>
+  <button class="add" id="addMat">+ Add material</button>
+  <p class="hint">Quantity and description only. Prices are added by the office.</p>
+</fieldset>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;clear:both}
+.ph figure{margin:0;position:relative}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--tint)}
+.ph input{margin-top:6px;height:40px;font-size:15px}
+.ph .x{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;border:0;height:36px;width:36px}
+.pick{display:flex;align-items:center;justify-content:center;height:46px;margin-top:10px;border-radius:10px;border:1.5px dashed var(--navy);color:var(--navy);font-weight:600;font-size:15px;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<fieldset>
+  <legend>Photos</legend>
+  <div class="ph" id="photos"></div>
+  <label class="pick">+ Add photos<input type="file" id="photoIn" accept="image/*" multiple></label>
+  <p class="hint">Photos print on pages after the ticket, two per page, with your caption.</p>
+</fieldset>
+
+<style>
+.sigwrap{position:relative;clear:both}
+#sig{width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;display:block}
+.sigline{position:absolute;left:16px;right:16px;bottom:40px;border-top:1px solid #9aa0bf;pointer-events:none}
+.sigx{position:absolute;left:18px;bottom:44px;color:#9aa0bf;font-size:20px;pointer-events:none}
+.sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.sigbar button{height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer}
+.ack{font-size:13px;color:var(--mute);margin:10px 0}
+</style>
+<fieldset>
+  <legend>Sign-off</legend>
+  <div class="g" style="margin-bottom:12px">
+    <label>Work ordered by<input id="orderedBy" data-k="orderedBy" placeholder="GC super's name" autocomplete="off"></label>
+    <label>Date completed<input type="date" id="dateDone" data-k="dateDone"></label>
+  </div>
+  <p class="ack">I hereby acknowledge the satisfactory completion of the above described work.</p>
+  <div class="sigwrap"><canvas id="sig" aria-label="Signature pad. Sign with your finger."></canvas><span class="sigx">✕</span><div class="sigline"></div></div>
+  <div class="sigbar"><span class="hd" id="sigState">Sign with a finger</span><button id="sigClear">Clear</button></div>
+</fieldset>
+
+<style>
+.go{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+#make{width:100%;height:56px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:600 18px Geist,sans-serif;cursor:pointer}
+#make:disabled{opacity:.6}
+#msg{margin:0 0 8px;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px}
+#msg:empty{display:none}
+#msg a{color:var(--navy);font-weight:600}
+</style>
+<div class="go"><p id="msg" role="status"></p><button id="make">Make PDF</button></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="kimil-tm";
+const blank=()=>({tExtra:true,date:today(),labor:[{d:"",h:"",ot:false}],mat:[{q:"",d:""}],photos:[],sig:""});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){} if(!S) S=blank();
+let warnedStore=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}
+  catch(e){try{localStorage.setItem(KEY,JSON.stringify({...S,photos:[]}));if(!warnedStore){say("Phone storage is full, so photos won't be kept if you close the app. Make the PDF before you leave this screen.");warnedStore=true}}catch(_){}}
+}
+let sayT; function say(t){$("msg").innerHTML=t}
+
+/* simple fields */
+document.querySelectorAll("[data-k]").forEach(el=>{
+  const k=el.dataset.k, cb=el.type==="checkbox";
+  if(S[k]!=null) cb?el.checked=!!S[k]:el.value=S[k];
+  el.addEventListener("input",()=>{S[k]=cb?el.checked:el.value; if(k==="takenBy"||k==="phone"){try{localStorage.setItem(KEY+"-"+k,el.value)}catch(e){}} save()});
+});
+for(const k of ["takenBy","phone"]) if(!S[k]){try{const v=localStorage.getItem(KEY+"-"+k);if(v){S[k]=v;$(k).value=v}}catch(e){}}
+
+/* labor + material rows */
+function drawLab(){
+  $("labor").innerHTML=`<div class="row hd"><span>Name / class or equipment</span><span>Hrs</span><span></span><span></span></div>`+S.labor.map((r,i)=>`<div class="row">
+    <input data-i="${i}" data-f="d" value="${esc(r.d)}" placeholder="Name / class or equipment" aria-label="Labor or equipment ${i+1}">
+    <input class="n" data-i="${i}" data-f="h" value="${esc(r.h)}" inputmode="decimal" placeholder="Hours" aria-label="Hours ${i+1}">
+    <label class="ot"><input type="checkbox" data-i="${i}" data-f="ot" ${r.ot?"checked":""}>OT</label>
+    <button class="x" data-del="${i}" aria-label="Remove line ${i+1}">×</button></div>`).join("");
+  labSum();
+}
+function labSum(){$("labSum").textContent=(+S.labor.reduce((a,r)=>a+(parseFloat(r.h)||0),0).toFixed(2)).toString()}
+function drawMat(){
+  $("mat").innerHTML=`<div class="row hd"><span>Qty</span><span>Material</span><span></span></div>`+S.mat.map((r,i)=>`<div class="row">
+    <input class="n" data-i="${i}" data-f="q" value="${esc(r.q)}" aria-label="Quantity ${i+1}">
+    <input data-i="${i}" data-f="d" value="${esc(r.d)}" aria-label="Material ${i+1}">
+    <button class="x" data-del="${i}" aria-label="Remove material ${i+1}">×</button></div>`).join("");
+}
+function bindList(id,arr,draw,mk){
+  const box=$(id);
+  box.addEventListener("input",e=>{const t=e.target;if(t.dataset.i==null)return;S[arr][+t.dataset.i][t.dataset.f]=t.type==="checkbox"?t.checked:t.value;if(arr==="labor")labSum();save()});
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;S[arr].splice(+b.dataset.del,1);if(!S[arr].length)S[arr].push(mk());draw();save()});
+}
+bindList("labor","labor",drawLab,()=>({d:"",h:"",ot:false}));
+bindList("mat","mat",drawMat,()=>({q:"",d:""}));
+$("addLab").onclick=()=>{S.labor.push({d:"",h:"",ot:false});drawLab();save();$("labor").lastElementChild.querySelector("input").focus()};
+$("addMat").onclick=()=>{S.mat.push({q:"",d:""});drawMat();save();$("mat").lastElementChild.querySelectorAll("input")[0].focus()};
+
+/* photos */
+function drawPh(){
+  $("photos").innerHTML=S.photos.map((p,i)=>`<figure><img src="${p.src}" alt="Photo ${i+1}"><button class="x" data-del="${i}" aria-label="Remove photo ${i+1}">×</button><input data-i="${i}" value="${esc(p.cap)}" placeholder="Caption" aria-label="Caption for photo ${i+1}"></figure>`).join("");
+}
+$("photos").addEventListener("input",e=>{const t=e.target;if(t.dataset.i==null)return;S.photos[+t.dataset.i].cap=t.value;save()});
+$("photos").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;S.photos.splice(+b.dataset.del,1);drawPh();save()});
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);res({src:c.toDataURL("image/jpeg",.72),w,h,cap:""})};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+$("photoIn").addEventListener("change",async e=>{
+  for(const f of e.target.files){try{S.photos.push(await shrink(f))}catch(_){say("One photo couldn't be read. Try taking it again.")}}
+  e.target.value="";drawPh();save();
+});
+
+/* signature */
+const cv=$("sig"),cx=cv.getContext("2d");let drawing=false,dirty=!!S.sig,last=null;
+function sizeSig(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineWidth=2.4;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#10143a";
+  if(S.sig){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=S.sig}
+  $("sigState").textContent=S.sig?"Signed":"Sign with a finger"}
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener("pointerdown",e=>{drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId);cx.beginPath();cx.arc(last[0],last[1],1.1,0,7);cx.fillStyle="#10143a";cx.fill()});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pt(e);cx.beginPath();cx.moveTo(...last);cx.lineTo(...p);cx.stroke();last=p;dirty=true});
+const end=()=>{if(!drawing)return;drawing=false;if(dirty){S.sig=cv.toDataURL("image/png");$("sigState").textContent="Signed";save()}};
+cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+$("sigClear").onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);S.sig="";dirty=false;$("sigState").textContent="Sign with a finger";save()};
+new ResizeObserver(()=>sizeSig()).observe(cv);
+
+/* new ticket */
+let armed=false;
+$("new").onclick=()=>{
+  if(!armed){armed=true;$("new").textContent="Tap again to clear";setTimeout(()=>{armed=false;$("new").textContent="New ticket"},3500);return}
+  const keep={takenBy:S.takenBy,phone:S.phone,to1:S.to1,to2:S.to2,to3:S.to3,terms:S.terms,jobName:S.jobName,jobLoc:S.jobLoc,jobPhone:S.jobPhone};
+  S={...blank(),...keep};save();location.reload();
+};
+
+/* ---------- PDF ---------- */
+const fmtD=v=>{if(!v)return"";const[y,m,d]=v.split("-");return `${+m}/${+d}/${y}`};
+function buildPDF(){
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:"pt",format:"letter"});
+  const W=612,M=24,BL=[31,42,110],TINT=[223,225,243];
+  const ln=(x1,y1,x2,y2)=>doc.line(x1,y1,x2,y2);
+  const lab=(t,x,y)=>{doc.setFont("helvetica","normal");doc.setFontSize(6.2);doc.setTextColor(...BL);doc.text(t,x,y)};
+  const val=(t,x,y,o={})=>{doc.setFont("helvetica","normal");doc.setFontSize(o.s||9);doc.setTextColor(0);doc.text(String(t||""),x,y,o)};
+  const fit=(t,w,s=8.5)=>{doc.setFontSize(s);let x=String(t||"");while(x&&doc.getTextWidth(x)>w)x=x.slice(0,-1);return x};
+  doc.setDrawColor(...BL);doc.setLineWidth(.6);
+
+  // header
+  doc.setFont("times","bold");doc.setFontSize(17);doc.setTextColor(...BL);doc.text("KIMIL CONSTRUCTION, INC.",40,50);
+  doc.setFont("helvetica","normal");doc.setFontSize(7.8);
+  doc.text("493 Kennedy Road • Suite 100 • Cheektowaga, NY 14227",44,61);
+  doc.text("(716) 893-3660 • FAX (716) 768-5058",66,71);
+  doc.text("EXCAVATING • SEWER • WATER LINES • PLUMBING",62,90);doc.text("SNOWPLOWING & REMOVAL",100,99);
+  doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text("JOB INVOICE",W-M,40,{align:"right"});
+  // to
+  lab("",0,0);doc.setFontSize(8);doc.setTextColor(...BL);doc.text("TO",44,128);
+  [S.to1,S.to2,S.to3].forEach((t,i)=>{const y=128+i*20;ln(58,y+2,300,y+2);val(fit(t,238,9.5),62,y,{s:9.5})});
+  doc.setFontSize(6.5);doc.setTextColor(...BL);doc.text("TERMS:",44,186);val(fit(S.terms,240),78,186);
+  // right box
+  const bx=318,bX=W-M,mid=450;let y=50;
+  doc.rect(bx,y,bX-bx,140);
+  const cell=(l1,v1,l2,v2,h)=>{lab(l1,bx+4,y+8);val(fit(v1,(l2?mid:bX)-bx-8),bx+5,y+h-5);if(l2){ln(mid,y,mid,y+h);lab(l2,mid+4,y+8);val(fit(v2,bX-mid-8),mid+5,y+h-5)}y+=h;if(y<190)ln(bx,y,bX,y)};
+  cell("PHONE",S.phone,"DATE OF ORDER",fmtD(S.date),24);
+  cell("ORDER TAKEN BY",S.takenBy,"CUSTOMER'S ORDER NUMBER",S.custOrder,24);
+  [["DAY WORK",S.tDay,bx+10],["CONTRACT",S.tContract,bx+100],["EXTRA",S.tExtra,bx+192]].forEach(([t,on,x])=>{doc.rect(x,y+6,8,8);if(on){doc.setLineWidth(1.1);ln(x+1.5,y+7.5,x+6.5,y+12.5);ln(x+6.5,y+7.5,x+1.5,y+12.5);doc.setLineWidth(.6)}doc.setFontSize(8);doc.setTextColor(...BL);doc.text(t,x+12,y+13)});y+=20;ln(bx,y,bX,y);
+  cell("JOB NAME/NUMBER",S.jobName,null,null,24);
+  cell("JOB LOCATION",S.jobLoc,null,null,24);
+  cell("JOB PHONE",S.jobPhone,"STARTING DATE",fmtD(S.startDate),24);
+
+  // material table
+  const T=200,HH=16,RH=17,NR=24, cq=M,cm=62,cp=210,ca=255,ce=304;
+  doc.setFillColor(...TINT);doc.rect(cq,T,ce-cq,HH,"FD");
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(...BL);
+  doc.text("QTY.",(cq+cm)/2,T+11,{align:"center"});doc.text("MATERIAL",(cm+cp)/2,T+11,{align:"center"});doc.text("PRICE",(cp+ca)/2,T+11,{align:"center"});doc.text("AMOUNT",(ca+ce)/2,T+11,{align:"center"});
+  const mats=S.mat.filter(r=>r.q||r.d), labs=S.labor.filter(r=>r.d||r.h);
+  for(let i=0;i<NR;i++){const ry=T+HH+i*RH;ln(cq,ry+RH,ce,ry+RH);const r=mats[i];if(r){val(fit(r.q,cm-cq-6),(cq+cm)/2,ry+12,{align:"center"});val(fit(r.d,cp-cm-6),cm+4,ry+12)}}
+  const tb=T+HH+NR*RH;
+  [cq,cm,cp,ca,ce].forEach(x=>ln(x,T,x,tb));
+  // date completed / total materials
+  doc.rect(cq,tb,ce-cq,18);ln(170,tb,170,tb+18);ln(ca,tb,ca,tb+18);
+  lab("DATE COMPLETED",cq+4,tb+8);val(fmtD(S.dateDone),cq+60,tb+14);
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(...BL);doc.text("TOTAL MATERIALS",(170+ca)/2,tb+12,{align:"center"});
+
+  // description
+  const dx=310,dX=W-M,DH=160;
+  doc.setFillColor(...TINT);doc.rect(dx,T,dX-dx,HH,"FD");doc.text("DESCRIPTION OF WORK",(dx+dX)/2,T+11,{align:"center"});
+  doc.rect(dx,T,dX-dx,DH);
+  for(let ly=T+HH+14;ly<T+DH;ly+=14)ln(dx,ly,dX,ly);
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);
+  const dl=doc.splitTextToSize(S.desc||"",dX-dx-10), maxL=Math.floor((DH-HH)/14);
+  const shown=dl.length>maxL?dl.slice(0,maxL-1).concat(["(continued on next page)"]):dl;
+  doc.setTextColor(0);shown.forEach((t,i)=>doc.text(t,dx+5,T+HH+11+i*14));
+  // labor
+  const L0=T+DH,lc1=470,lc2=500,lc3=532,NL=14,LR=16;
+  doc.setFillColor(...TINT);doc.rect(dx,L0,dX-dx,HH,"FD");
+  doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(...BL);
+  doc.text("LABOR + EQUIPMENT",(dx+lc1)/2,L0+11,{align:"center"});doc.setFontSize(6.5);doc.text("HRS.",(lc1+lc2)/2,L0+11,{align:"center"});doc.text("RATE",(lc2+lc3)/2,L0+11,{align:"center"});doc.setFontSize(7.5);doc.text("AMOUNT",(lc3+dX)/2,L0+11,{align:"center"});
+  for(let i=0;i<NL;i++){const ry=L0+HH+i*LR;ln(dx,ry+LR,dX,ry+LR);const r=labs[i];if(r){val(fit((r.d||"")+(r.ot?" (OT)":""),lc1-dx-8),dx+4,ry+11.5,{s:8.5});val(fit(r.h,26),(lc1+lc2)/2,ry+11.5,{align:"center",s:8.5})}}
+  const lb=L0+HH+NL*LR;[dx,lc1,lc2,lc3,dX].forEach(x=>ln(x,L0,x,lb));
+  // totals
+  let ty=lb;["TOTAL LABOR","TOTAL MATERIALS","TOTAL OTHER","TAX","TOTAL"].forEach((t,i)=>{if(t==="TOTAL"){doc.setFillColor(...TINT);doc.rect(dx,ty,dX-dx,17,"FD")}else doc.rect(dx,ty,dX-dx,17);ln(lc3,ty,lc3,ty+17);doc.setFont("helvetica",t==="TOTAL"?"bold":"normal");doc.setFontSize(7.5);doc.setTextColor(...BL);doc.text(t,lc3-6,ty+12,{align:"right"});ty+=17});
+  // hours total note under labor
+  const hrs=labs.reduce((a,r)=>a+(parseFloat(r.h)||0),0);
+  if(hrs){doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(80);doc.text(`Total hours: ${+hrs.toFixed(2)}`,dx+4,lb+12)}
+
+  // signatures
+  const sy=tb+58;
+  doc.setFontSize(8);doc.setTextColor(...BL);doc.setFont("helvetica","normal");
+  doc.text("Signature",M+6,sy);ln(M+46,sy+1,300,sy+1);
+  const cs=cropSig();
+  if(cs){const k=Math.min(230/cs.w,40/cs.h),w=cs.w*k,h=cs.h*k;doc.addImage(cs.src,"PNG",M+56,sy+5-h,w,h)}
+  doc.text("Work ordered by",M+6,sy+30);ln(M+70,sy+31,300,sy+31);val(fit(S.orderedBy,220),M+76,sy+28);
+  doc.setFontSize(6);doc.setTextColor(...BL);doc.text("I hereby acknowledge the satisfactory completion of the above described work.",M+60,sy+39);
+
+  // footer
+  doc.setFontSize(6.5);doc.setTextColor(120);
+  const stamp=new Date();doc.text(`T&M ticket made on phone ${stamp.toLocaleDateString("en-US")} ${stamp.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}${S.photos.length?` · ${S.photos.length} photo${S.photos.length>1?"s":""} attached`:""}`,M,770);
+
+  // continuation
+  const moreM=mats.slice(NR),moreL=labs.slice(NL),moreD=dl.length>maxL?dl.slice(maxL-1):[];
+  if(moreM.length||moreL.length||moreD.length){
+    doc.addPage();let cy=48;
+    const h2=t=>{doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...BL);doc.text(t,M+6,cy);cy+=16};
+    const line=t=>{if(cy>760){doc.addPage();cy=48}doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(0);doc.text(t,M+10,cy);cy+=13};
+    doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...BL);doc.text(`Continued · ${S.jobName||"Job invoice"} · ${fmtD(S.date)}`,M+6,cy);cy+=24;
+    if(moreD.length){h2("Description of work (continued)");moreD.forEach(line);cy+=8}
+    if(moreL.length){h2("Labor + equipment (continued)");moreL.forEach(r=>line(`${r.h||"—"} hrs   ${r.d}${r.ot?" (OT)":""}`));cy+=8}
+    if(moreM.length){h2("Material (continued)");moreM.forEach(r=>line(`${r.q||"—"}   ${r.d}`))}
+  }
+  // photos
+  for(let i=0;i<S.photos.length;i+=2){
+    doc.addPage();
+    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...BL);doc.text(`Photos · ${S.jobName||"Job invoice"} · ${fmtD(S.date)}`,M+6,40);
+    S.photos.slice(i,i+2).forEach((p,j)=>{
+      const boxW=W-2*M-12,boxH=320,top=56+j*360;const k=Math.min(boxW/p.w,boxH/p.h),w=p.w*k,h=p.h*k;
+      doc.addImage(p.src,"JPEG",M+6+(boxW-w)/2,top,w,h);
+      doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(0);doc.text(`${i+j+1}. ${p.cap||""}`,M+6,top+boxH+16);
+    });
+  }
+  return doc;
+}
+function cropSig(){
+  if(!S.sig)return null;
+  const W=cv.width,H=cv.height,d=cx.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;const p=8;x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(W,x1+p);y1=Math.min(H,y1+p);
+  const c=document.createElement("canvas");c.width=x1-x0;c.height=y1-y0;c.getContext("2d").drawImage(cv,x0,y0,c.width,c.height,0,0,c.width,c.height);
+  return {src:c.toDataURL("image/png"),w:c.width,h:c.height};
+}
+const fileName=()=>`KIMIL TM ${(S.jobName||"ticket").replace(/[^\w\s-]/g,"").trim().slice(0,40)} ${S.date||today()}.pdf`.replace(/\s+/g," ");
+$("make").onclick=async()=>{
+  if(!window.jspdf){say("The PDF tool didn't load. Open the app once with signal so it can save itself for offline use.");return}
+  const miss=[];if(!S.jobName)miss.push("job name");if(!(S.desc||"").trim())miss.push("description");if(!S.sig)miss.push("customer signature");
+  $("make").disabled=true;$("make").textContent="Making PDF…";
+  try{
+    const blob=buildPDF().output("blob"),name=fileName(),file=new File([blob],name,{type:"application/pdf"});
+    const warn=miss.length?`Heads up: no ${miss.join(", ")} on this one. `:"";
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:name});say(warn+"Shared. Send it to the office and the super.")}
+      catch(e){if(e.name!=="AbortError")throw e;say(warn+"Share canceled. Tap Make PDF to try again.")}
+    } else {
+      const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+      say(warn+`PDF made. If it didn't download, <a href="${u}" target="_blank" rel="noopener">open it here</a>.`);
+    }
+  }catch(e){say("Couldn't make the PDF here. This preview blocks downloads; it works from the app on your phone.")}
+  $("make").disabled=false;$("make").textContent="Make PDF";
+};
+
+drawLab();drawMat();drawPh();
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
